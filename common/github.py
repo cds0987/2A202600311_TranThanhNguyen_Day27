@@ -32,23 +32,20 @@ class PullRequest:
     files_changed: list[str]
 
 
-def _token() -> str:
-    tok = os.environ.get("GITHUB_TOKEN")
-    if not tok:
-        raise RuntimeError(
-            "GITHUB_TOKEN is not set. Copy .env.example to .env and paste a Personal "
-            "Access Token (https://github.com/settings/tokens/new) with `public_repo` scope."
-        )
-    return tok
+def _token() -> str | None:
+    return os.environ.get("GITHUB_TOKEN") or None
 
 
 def _headers(accept: str = "application/vnd.github+json") -> dict[str, str]:
-    return {
-        "Authorization": f"Bearer {_token()}",
+    h: dict[str, str] = {
         "Accept": accept,
         "X-GitHub-Api-Version": "2022-11-28",
         "User-Agent": "Day27-HITL-Lab",
     }
+    tok = _token()
+    if tok:
+        h["Authorization"] = f"Bearer {tok}"
+    return h
 
 
 def parse_pr_url(pr_url: str) -> tuple[str, str, int]:

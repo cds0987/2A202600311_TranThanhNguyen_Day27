@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(cd \"d:\\\\Lab\\\\Lab27\\\\VinUni-AI20k-Day27-Track03-HITL\"; $env:PYTHONPATH = \".\"; $env:PYTHONIOENCODING = \"utf-8\"; $env:PYTHONUTF8 = \"1\"; $env:GITHUB_USER = \"test-reviewer\"; echo \"approve`n\" | python exercises/exercise_4_audit.py --pr https://github.com/VinUni-AI20k/PR-Demo/pull/1 2>&1)"
+    ]
+  }
+}
